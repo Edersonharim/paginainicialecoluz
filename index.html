@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ecoluz Engenharia - Energia Solar Nacional</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'ecoluz-orange': '#FF6B35',
+            'ecoluz-dark-orange': '#E55A2B',
+            'ecoluz-blue': '#003F7F',
+            'ecoluz-dark-blue': '#002A5C'
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.8s ease-out',
+            'slide-up': 'slideUp 0.8s ease-out',
+            'slide-right': 'slideRight 0.8s ease-out',
+            'float': 'float 3s ease-in-out infinite',
+            'pulse-slow': 'pulse 3s infinite'
+          },
+          keyframes: {
+            fadeIn: {'0%': {opacity:'0'}, '100%': {opacity:'1'}},
+            slideUp: {'0%': {opacity:'0', transform:'translateY(30px)'}, '100%': {opacity:'1', transform:'translateY(0)'}},
+            slideRight: {'0%': {opacity:'0', transform:'translateX(-30px)'}, '100%': {opacity:'1', transform:'translateX(0)'}},
+            float: {'0%,100%': {transform:'translateY(0px)'}, '50%': {transform:'translateY(-10px)'}}
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    .hero-bg { background-size: cover; background-position: center; transition: background-image 1s ease-in-out; }
+    .shadow-realistic { box-shadow: 0 20px 40px rgba(0,0,0,.1), 0 8px 16px rgba(0,0,0,.06); }
+    .hover-lift { transition: all .3s ease; }
+    .hover-lift:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,.15); }
+  </style>
+</head>
+<body class="bg-white overflow-x-hidden">
+  <!-- Header -->
+  <header class="bg-white shadow-realistic sticky top-0 z-50 animate-slide-up">
+    <div class="container mx-auto px-4 py-4">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center animate-slide-right">
+          <img src="https://ecoluzengenharia.com.br/wp-content/uploads/2025/05/hgjkml-1.png" alt="Ecoluz Engenharia" class="h-12 hover:scale-105 transition-transform duration-300">
+        </div>
+        <nav class="hidden md:flex space-x-8 animate-fade-in">
+          <a href="#produtos" class="text-gray-700 hover:text-ecoluz-orange transition-colors duration-300 font-medium">Produtos</a>
+          <a href="#afiliados" class="text-gray-700 hover:text-ecoluz-orange transition-colors duration-300 font-medium">Afiliados</a>
+          <a href="#sobre" class="text-gray-700 hover:text-ecoluz-orange transition-colors duration-300 font-medium">Sobre</a>
+          <a href="#contato" class="text-gray-700 hover:text-ecoluz-orange transition-colors duration-300 font-medium">Contato</a>
+        </nav>
+        <div class="flex space-x-3 animate-slide-right">
+          <button onclick="openLoginModal('cliente')" class="bg-ecoluz-blue text-white px-6 py-2 rounded-full hover:bg-ecoluz-dark-blue transition-all duration-300 hover:scale-105 shadow-lg">
+            <i class="fas fa-user mr-2"></i>Login Cliente
+          </button>
+          <button onclick="openLoginModal('afiliado')" class="bg-gradient-to-r from-ecoluz-orange to-ecoluz-blue text-white px-6 py-2 rounded-full hover:from-ecoluz-dark-orange hover:to-ecoluz-dark-blue transition-all duration-300 hover:scale-105 shadow-lg">
+            <i class="fas fa-handshake mr-2"></i>Login Afiliado
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero-bg relative min-h-screen flex items-center justify-center text-white" id="heroSection">
+    <div class="absolute inset-0 bg-gradient-to-r from-ecoluz-blue/80 to-ecoluz-orange/80"></div>
+    <div class="container mx-auto px-4 text-center relative z-10">
+      <h1 class="text-6xl md:text-7xl font-bold mb-8 animate-slide-up">
+        Energia Inteligente para um<br>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-orange-300">Futuro Sustentável</span>
+      </h1>
+      <div class="animate-slide-up" style="animation-delay:.3s;">
+        <button onclick="document.getElementById('resultados').scrollIntoView({behavior:'smooth'})" class="bg-white text-ecoluz-blue px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition-all duration-300 hover:scale-105 shadow-realistic">
+          Conheça Nossos Resultados <i class="fas fa-arrow-down ml-2"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resultados -->
+  <section id="resultados" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-5xl font-bold text-center mb-16 text-gray-800 animate-slide-up">Nossos Resultados</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-6xl mx-auto">
+        <div class="text-center animate-slide-up hover-lift bg-gradient-to-br from-ecoluz-orange/10 to-ecoluz-blue/10 p-8 rounded-2xl shadow-realistic" style="animation-delay:.1s;">
+          <div class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-ecoluz-orange to-ecoluz-blue mb-2">+320</div>
+          <div class="text-gray-600 font-medium">Projetos Instalados</div>
+        </div>
+        <div class="text-center animate-slide-up hover-lift bg-gradient-to-br from-ecoluz-blue/10 to-ecoluz-orange/10 p-8 rounded-2xl shadow-realistic" style="animation-delay:.2s;">
+          <div class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-ecoluz-blue to-ecoluz-orange mb-2">+15</div>
+          <div class="text-gray-600 font-medium">Usinas Próprias</div>
+        </div>
+        <div class="text-center animate-slide-up hover-lift bg-gradient-to-br from-ecoluz-orange/10 to-ecoluz-blue/10 p-8 rounded-2xl shadow-realistic" style="animation-delay:.3s;">
+          <div class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-ecoluz-orange to-ecoluz-blue mb-2">+8</div>
+          <div class="text-gray-600 font-medium">MWp Potência Instalada</div>
+        </div>
+        <div class="text-center animate-slide-up hover-lift bg-gradient-to-br from-ecoluz-blue/10 to-ecoluz-orange/10 p-8 rounded-2xl shadow-realistic" style="animation-delay:.4s;">
+          <div class="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-ecoluz-blue to-ecoluz-orange mb-2">+52</div>
+          <div class="text-gray-600 font-medium">Usinas Gerenciadas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produtos -->
+  <section id="produtos" class="py-20 bg-gradient-to-br from-gray-50 to-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-5xl font-bold text-center mb-16 text-gray-800 animate-slide-up">Nossos Kits de Energia Solar</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <!-- Kit 500 -->
+        <div class="bg-white rounded-3xl shadow-realistic overflow-hidden hover-lift animate-slide-up" style="animation-delay:.1s;">
+          <div class="h-56 bg-gradient-to-br from-blue-100 to-orange-100 flex items-center justify-center p-6">
+            <img src="https://ecoluzengenharia.com.br/wp-content/uploads/2025/05/1.png" alt="Kit Gerador Solar de 500 kWh" class="w-full h-full object-contain rounded-2xl">
+          </div>
+          <div class="p-8">
+            <h3 class="text-2xl font-bold mb-4 text-gray-800">Kit Gerador Solar de 500 kWh</h3>
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-solar-panel text-ecoluz-orange mr-3"></i><span><strong>4 Painéis</strong> Solares 450W</span></div>
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-microchip text-ecoluz-orange mr-3"></i><span><strong>Inversor:</strong> 1,5kW</span></div>
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-ruler-combined text-ecoluz-orange mr-3"></i><span><strong>Área:</strong> 12m² necessários</span></div>
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-shield-alt text-ecoluz-orange mr-3"></i><span><strong>Garantia:</strong> 25 anos</span></div>
+            </div>
+            <div class="space-y-3">
+              <a href="https://api.whatsapp.com/send/?phone=5544997086444&text&type=phone_number&app_absent=0" target="_blank" rel="noopener" class="block text-center bg-ecoluz-blue text-white py-3 rounded-full hover:bg-ecoluz-dark-blue transition-all duration-300 hover:scale-105 shadow-lg font-semibold">Solicitar Orçamento</a>
+              <button onclick="openRegisterModal()" class="w-full bg-gradient-to-r from-ecoluz-orange to-ecoluz-blue text-white py-3 rounded-full hover:from-ecoluz-dark-orange hover:to-ecoluz-dark-blue transition-all duration-300 hover:scale-105 shadow-lg font-semibold">Afiliar-se Agora</button>
+            </div>
+          </div>
+        </div>
+        <!-- Kit 1000 -->
+        <div class="bg-white rounded-3xl shadow-realistic overflow-hidden hover-lift animate-slide-up" style="animation-delay:.2s;">
+          <div class="h-56 bg-gradient-to-br from-orange-100 to-blue-100 flex items-center justify-center p-6">
+            <img src="https://ecoluzengenharia.com.br/wp-content/uploads/2025/05/1.png" alt="Kit Gerador Solar de 1000 kWh" class="w-full h-full object-contain rounded-2xl">
+          </div>
+          <div class="p-8">
+            <h3 class="text-2xl font-bold mb-4 text-gray-800">Kit Gerador Solar de 1000 kWh</h3>
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-solar-panel text-ecoluz-orange mr-3"></i><span><strong>8 Painéis</strong> Solares 450W</span></div>
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-microchip text-ecoluz-orange mr-3"></i><span><strong>Inversor:</strong> 3kW</span></div>
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-ruler-combined text-ecoluz-orange mr-3"></i><span><strong>Área:</strong> 24m² necessários</span></div>
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-shield-alt text-ecoluz-orange mr-3"></i><span><strong>Garantia:</strong> 25 anos</span></div>
+            </div>
+            <div class="space-y-3">
+              <a href="https://api.whatsapp.com/send/?phone=5544997086444&text&type=phone_number&app_absent=0" target="_blank" rel="noopener" class="block text-center bg-ecoluz-blue text-white py-3 rounded-full hover:bg-ecoluz-dark-blue transition-all duration-300 hover:scale-105 shadow-lg font-semibold">Solicitar Orçamento</a>
+              <button onclick="openRegisterModal()" class="w-full bg-gradient-to-r from-ecoluz-orange to-ecoluz-blue text-white py-3 rounded-full hover:from-ecoluz-dark-orange hover:to-ecoluz-dark-blue transition-all duration-300 hover:scale-105 shadow-lg font-semibold">Afiliar-se Agora</button>
+            </div>
+          </div>
+        </div>
+        <!-- Kit 2000 -->
+        <div class="bg-white rounded-3xl shadow-realistic overflow-hidden hover-lift animate-slide-up" style="animation-delay:.3s;">
+          <div class="h-56 bg-gradient-to-br from-blue-100 to-orange-100 flex items-center justify-center p-6">
+            <img src="https://ecoluzengenharia.com.br/wp-content/uploads/2025/05/1.png" alt="Kit Gerador Solar de 2000 kWh" class="w-full h-full object-contain rounded-2xl">
+          </div>
+          <div class="p-8">
+            <h3 class="text-2xl font-bold mb-4 text-gray-800">Kit Gerador Solar de 2000 kWh</h3>
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-solar-panel text-ecoluz-orange mr-3"></i><span><strong>16 Painéis</strong> Solares 450W</span></div>
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-microchip text-ecoluz-orange mr-3"></i><span><strong>Inversor:</strong> 6kW</span></div>
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-ruler-combined text-ecoluz-orange mr-3"></i><span><strong>Área:</strong> 48m² necessários</span></div>
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-shield-alt text-ecoluz-orange mr-3"></i><span><strong>Garantia:</strong> 25 anos</span></div>
+            </div>
+            <div class="space-y-3">
+              <a href="https://api.whatsapp.com/send/?phone=5544997086444&text&type=phone_number&app_absent=0" target="_blank" rel="noopener" class="block text-center bg-ecoluz-blue text-white py-3 rounded-full hover:bg-ecoluz-dark-blue transition-all duration-300 hover:scale-105 shadow-lg font-semibold">Solicitar Orçamento</a>
+              <button onclick="openRegisterModal()" class="w-full bg-gradient-to-r from-ecoluz-orange to-ecoluz-blue text-white py-3 rounded-full hover:from-ecoluz-dark-orange hover:to-ecoluz-dark-blue transition-all duration-300 hover:scale-105 shadow-lg font-semibold">Afiliar-se Agora</button>
+            </div>
+          </div>
+        </div>
+        <!-- Kit 2500 -->
+        <div class="bg-white rounded-3xl shadow-realistic overflow-hidden hover-lift animate-slide-up" style="animation-delay:.4s;">
+          <div class="h-56 bg-gradient-to-br from-orange-100 to-blue-100 flex items-center justify-center p-6">
+            <img src="https://ecoluzengenharia.com.br/wp-content/uploads/2025/05/1.png" alt="Kit Gerador Solar de 2500 kWh" class="w-full h-full object-contain rounded-2xl">
+          </div>
+          <div class="p-8">
+            <h3 class="text-2xl font-bold mb-4 text-gray-800">Kit Gerador Solar de 2500 kWh</h3>
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-solar-panel text-ecoluz-orange mr-3"></i><span><strong>20 Painéis</strong> Solares 450W</span></div>
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-microchip text-ecoluz-orange mr-3"></i><span><strong>Inversor:</strong> 8kW</span></div>
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-ruler-combined text-ecoluz-orange mr-3"></i><span><strong>Área:</strong> 60m² necessários</span></div>
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-shield-alt text-ecoluz-orange mr-3"></i><span><strong>Garantia:</strong> 25 anos</span></div>
+            </div>
+            <div class="space-y-3">
+              <a href="https://api.whatsapp.com/send/?phone=5544997086444&text&type=phone_number&app_absent=0" target="_blank" rel="noopener" class="block text-center bg-ecoluz-blue text-white py-3 rounded-full hover:bg-ecoluz-dark-blue transition-all duration-300 hover:scale-105 shadow-lg font-semibold">Solicitar Orçamento</a>
+              <button onclick="openRegisterModal()" class="w-full bg-gradient-to-r from-ecoluz-orange to-ecoluz-blue text-white py-3 rounded-full hover:from-ecoluz-dark-orange hover:to-ecoluz-dark-blue transition-all duration-300 hover:scale-105 shadow-lg font-semibold">Afiliar-se Agora</button>
+            </div>
+          </div>
+        </div>
+        <!-- Kit 3000 -->
+        <div class="bg-white rounded-3xl shadow-realistic overflow-hidden hover-lift animate-slide-up" style="animation-delay:.5s;">
+          <div class="h-56 bg-gradient-to-br from-blue-100 to-orange-100 flex items-center justify-center p-6">
+            <img src="https://ecoluzengenharia.com.br/wp-content/uploads/2025/05/1.png" alt="Kit Gerador Solar de 3000 kWh" class="w-full h-full object-contain rounded-2xl">
+          </div>
+          <div class="p-8">
+            <h3 class="text-2xl font-bold mb-4 text-gray-800">Kit Gerador Solar de 3000 kWh</h3>
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-solar-panel text-ecoluz-orange mr-3"></i><span><strong>24 Painéis</strong> Solares 450W</span></div>
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-microchip text-ecoluz-orange mr-3"></i><span><strong>Inversor:</strong> 10kW</span></div>
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-ruler-combined text-ecoluz-orange mr-3"></i><span><strong>Área:</strong> 72m² necessários</span></div>
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-shield-alt text-ecoluz-orange mr-3"></i><span><strong>Garantia:</strong> 25 anos</span></div>
+            </div>
+            <div class="space-y-3">
+              <a href="https://api.whatsapp.com/send/?phone=.&text&type=phone_number&app_absent=0" target="_blank" rel="noopener" class="block text-center bg-ecoluz-blue text-white py-3 rounded-full hover:bg-ecoluz-dark-blue transition-all duration-300 hover:scale-105 shadow-lg font-semibold">Solicitar Orçamento</a>
+              <button onclick="openRegisterModal()" class="w-full bg-gradient-to-r from-ecoluz-orange to-ecoluz-blue text-white py-3 rounded-full hover:from-ecoluz-dark-orange hover:to-ecoluz-dark-blue transition-all duration-300 hover:scale-105 shadow-lg font-semibold">Afiliar-se Agora</button>
+            </div>
+          </div>
+        </div>
+        <!-- Usina 75kWp -->
+        <div class="bg-white rounded-3xl shadow-realistic overflow-hidden hover-lift animate-slide-up" style="animation-delay:.6s;">
+          <div class="h-56 bg-gradient-to-br from-orange-100 to-blue-100 flex items-center justify-center p-6">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI_lG_YLrd03ENKj31oJ9OsyomgfYx_AIrkG4zAQ5W77vGNUMjHlbD3rrHaTcR8mSXblE&usqp=CAU" alt="Usina Solo 75 kWp" class="w-full h-full object-cover rounded-2xl">
+          </div>
+          <div class="p-8">
+            <h3 class="text-2xl font-bold mb-4 text-gray-800">Usina Solo 75 kWp</h3>
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-solar-panel text-ecoluz-orange mr-3"></i><span><strong>150 Painéis</strong> Solares 500W</span></div>
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-microchip text-ecoluz-orange mr-3"></i><span><strong>Inversor:</strong> 75kW</span></div>
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-ruler-combined text-ecoluz-orange mr-3"></i><span><strong>Área:</strong> 1.500m² necessários</span></div>
+              <div class="flex items-center text-sm text-gray-700"><i class="fas fa-shield-alt text-ecoluz-orange mr-3"></i><span><strong>Garantia:</strong> 25 anos</span></div>
+            </div>
+            <div class="space-y-3">
+              <a href="https://api.whatsapp.com/send/?phone=5544997086444&text&type=phone_number&app_absent=0" target="_blank" rel="noopener" class="block text-center bg-ecoluz-blue text-white py-3 rounded-full hover:bg-ecoluz-dark-blue transition-all duration-300 hover:scale-105 shadow-lg font-semibold">Solicitar Orçamento</a>
+              <button onclick="openRegisterModal()" class="w-full bg-gradient-to-r from-ecoluz-orange to-ecoluz-blue text-white py-3 rounded-full hover:from-ecoluz-dark-orange hover:to-ecoluz-dark-blue transition-all duration-300 hover:scale-105 shadow-lg font-semibold">Afiliar-se Agora</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Oportunidade de Mercado -->
+  <section class="py-20 bg-gradient-to-r from-ecoluz-blue to-ecoluz-orange text-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16 animate-slide-up">
+        <h2 class="text-5xl font-bold mb-6">O Momento é AGORA!</h2>
+        <p class="text-xl max-w-4xl mx-auto">O mercado de energia solar no Brasil está em plena expansão. Não perca a oportunidade de lucrar com o setor que mais cresce no país!</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-16">
+        <div class="text-center animate-slide-up" style="animation-delay:.1s;">
+          <div class="text-6xl font-bold mb-4 text-yellow-300">+200%</div>
+          <h3 class="text-2xl font-bold mb-3">Crescimento Anual</h3>
+          <p class="text-white/90">O setor solar cresce mais de 200% ao ano no Brasil, criando oportunidades infinitas de negócio.</p>
+        </div>
+        <div class="text-center animate-slide-up" style="animation-delay:.2s;">
+          <div class="text-6xl font-bold mb-4 text-yellow-300">R$ 50B</div>
+          <h3 class="text-2xl font-bold mb-3">Mercado Potencial</h3>
+          <p class="text-white/90">Mercado estimado em R$ 50 bilhões até 2030. Uma fatia desse bolo pode ser sua!</p>
+        </div>
+        <div class="text-center animate-slide-up" style="animation-delay:.3s;">
+          <div class="text-6xl font-bold mb-4 text-yellow-300">98%</div>
+          <h3 class="text-2xl font-bold mb-3">Potencial Inexplorado</h3>
+          <p class="text-white/90">Apenas 2% dos brasileiros têm energia solar. Imagine o potencial de crescimento!</p>
+        </div>
+      </div>
+      <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 max-w-4xl mx-auto text-center animate-slide-up" style="animation-delay:.4s;">
+        <h3 class="text-3xl font-bold mb-6">Seja um Pioneiro na Sua Região</h3>
+        <p class="text-xl mb-8 text-white/90">Enquanto a maioria ainda não descobriu essa oportunidade, você pode se posicionar como especialista em energia solar na sua cidade. Comece hoje e construa um negócio sólido e lucrativo!</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button onclick="openRegisterModal()" class="bg-white text-ecoluz-blue px-8 py-4 rounded-full font-bold hover:bg-gray-100 transition-all duration-300 hover:scale-105 shadow-lg text-lg">Quero Começar Agora</button>
+          <button onclick="document.getElementById('afiliados').scrollIntoView({behavior:'smooth'})" class="border-2 border-white text-white px-8 py-4 rounded-full font-bold hover:bg-white hover:text-ecoluz-blue transition-all duration-300 hover:scale-105 text-lg">Ver Benefícios</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programa de Afiliados -->
+  <section id="afiliados" class="py-20 bg-gradient-to-br from-ecoluz-orange/5 to-ecoluz-blue/5">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16 animate-slide-up">
+        <h2 class="text-5xl font-bold mb-6 text-gray-800">Programa de Afiliados</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Torne-se um parceiro Ecoluz e ganhe até 6% de comissão por venda, além de construir sua própria equipe</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <div class="bg-white rounded-3xl p-8 shadow-realistic text-center hover-lift animate-slide-up" style="animation-delay:.1s;">
+          <div class="bg-gradient-to-r from-ecoluz-orange to-ecoluz-blue text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse-slow"><i class="fas fa-percentage text-3xl"></i></div>
+          <h3 class="text-2xl font-bold mb-4 text-gray-800">Comissões Atrativas</h3>
+          <p class="text-gray-600">Ganhe 6% em cada venda de sistema solar, 2% sobre as vendas dos afiliados diretos e 1% sobre afiliados indiretos.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-8 shadow-realistic text-center hover-lift animate-slide-up" style="animation-delay:.2s;">
+          <div class="bg-gradient-to-r from-ecoluz-blue to-ecoluz-orange text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse-slow"><i class="fas fa-graduation-cap text-3xl"></i></div>
+          <h3 class="text-2xl font-bold mb-4 text-gray-800">Treinamento Completo</h3>
+          <p class="text-gray-600">Acesso a cursos, webinars e materiais exclusivos para você se tornar um especialista em energia solar.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-8 shadow-realistic text-center hover-lift animate-slide-up" style="animation-delay:.3s;">
+          <div class="bg-gradient-to-r from-ecoluz-orange to-ecoluz-blue text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse-slow"><i class="fas fa-award text-3xl"></i></div>
+          <h3 class="text-2xl font-bold mb-4 text-gray-800">Produto de Qualidade</h3>
+          <p class="text-gray-600">Represente marcas reconhecidas no mercado, com produtos certificados e com garantias.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-8 shadow-realistic text-center hover-lift animate-slide-up" style="animation-delay:.4s;">
+          <div class="bg-gradient-to-r from-ecoluz-blue to-ecoluz-orange text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse-slow"><i class="fas fa-chart-line text-3xl"></i></div>
+          <h3 class="text-2xl font-bold mb-4 text-gray-800">Mercado em Expansão</h3>
+          <p class="text-gray-600">Atue em um dos setores que mais crescem no Brasil, com demanda crescente por energia limpa e renovável.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-8 shadow-realistic text-center hover-lift animate-slide-up" style="animation-delay:.5s;">
+          <div class="bg-gradient-to-r from-ecoluz-orange to-ecoluz-blue text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse-slow"><i class="fas fa-clock text-3xl"></i></div>
+          <h3 class="text-2xl font-bold mb-4 text-gray-800">Flexibilidade Total</h3>
+          <p class="text-gray-600">Trabalhe no seu próprio ritmo, sem metas obrigatórias e com total liberdade de horários.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-8 shadow-realistic text-center hover-lift animate-slide-up" style="animation-delay:.6s;">
+          <div class="bg-gradient-to-r from-ecoluz-blue to-ecoluz-orange text-white w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse-slow"><i class="fas fa-headset text-3xl"></i></div>
+          <h3 class="text-2xl font-bold mb-4 text-gray-800">Suporte</h3>
+          <p class="text-gray-600">Conte com uma equipe especializada para ajudar em todas as etapas do processo de venda.</p>
+        </div>
+      </div>
+      <div class="text-center mt-12 animate-slide-up" style="animation-delay:.7s;">
+        <button onclick="openRegisterModal()" class="bg-gradient-to-r from-ecoluz-orange to-ecoluz-blue text-white px-10 py-4 rounded-full font-semibold hover:from-ecoluz-dark-orange hover:to-ecoluz-dark-blue transition-all duration-300 hover:scale-105 shadow-realistic text-lg">
+          Quero ser Afiliado
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Depoimentos -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-5xl font-bold text-center mb-16 text-gray-800 animate-slide-up">O que nossos Afiliados dizem</h2>
+      <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div class="bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 shadow-realistic hover-lift animate-slide-up" style="animation-delay:.1s;">
+          <div class="flex items-center mb-6">
+            <div class="w-16 h-16 bg-gradient-to-r from-ecoluz-orange to-ecoluz-blue rounded-full flex items-center justify-center text-white font-bold text-xl">M</div>
+            <div class="ml-4">
+              <h4 class="font-bold text-lg">Maria Silva</h4>
+              <p class="text-sm text-gray-600">Residencial - São Paulo</p>
+            </div>
+          </div>
+          <p class="text-gray-700 mb-6">"Instalei o kit de 1000kWh e minha conta de luz reduziu 90%. Atendimento excepcional da Ecoluz!"</p>
+          <div class="flex text-yellow-400"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        </div>
+        <div class="bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 shadow-realistic hover-lift animate-slide-up" style="animation-delay:.2s;">
+          <div class="flex items-center mb-6">
+            <div class="w-16 h-16 bg-gradient-to-r from-ecoluz-blue to-ecoluz-orange rounded-full flex items-center justify-center text-white font-bold text-xl">J</div>
+            <div class="ml-4">
+              <h4 class="font-bold text-lg">João Santos</h4>
+              <p class="text-sm text-gray-600">Empresário - Rio de Janeiro</p>
+            </div>
+          </div>
+          <p class="text-gray-700 mb-6">"Como afiliado, já faturei mais de R$ 50.000 em comissões. O suporte da equipe é incrível!"</p>
+          <div class="flex text-yellow-400"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        </div>
+        <div class="bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 shadow-realistic hover-lift animate-slide-up" style="animation-delay:.3s;">
+          <div class="flex items-center mb-6">
+            <div class="w-16 h-16 bg-gradient-to-r from-ecoluz-orange to-ecoluz-blue rounded-full flex items-center justify-center text-white font-bold text-xl">A</div>
+            <div class="ml-4">
+              <h4 class="font-bold text-lg">Ana Costa</h4>
+              <p class="text-sm text-gray-600">Industrial - Minas Gerais</p>
+            </div>
+          </div>
+          <p class="text-gray-700 mb-6">"Projeto industrial impecável. ROI em menos de 3 anos. Recomendo a Ecoluz!"</p>
+          <div class="flex text-yellow-400"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-20 bg-gradient-to-br from-gray-50 to-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-5xl font-bold text-center mb-16 text-gray-800 animate-slide-up">Perguntas Frequentes</h2>
+      <div class="max-w-4xl mx-auto">
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl shadow-realistic hover-lift animate-slide-up" style="animation-delay:.1s;">
+            <button onclick="toggleFAQ(1)" class="w-full text-left p-8 focus:outline-none">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold text-lg">Preciso ter experiência em energia solar?</h3>
+                <i id="icon-1" class="fas fa-plus text-ecoluz-orange text-xl transition-transform duration-300"></i>
+              </div>
+            </button>
+            <div id="faq-1" class="hidden px-8 pb-8">
+              <p class="text-gray-600">Não é necessário ter experiência prévia. Oferecemos treinamento completo sobre energia solar, técnicas de vendas e todo o suporte necessário para você iniciar suas atividades como afiliado.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl shadow-realistic hover-lift animate-slide-up" style="animation-delay:.2s;">
+            <button onclick="toggleFAQ(2)" class="w-full text-left p-8 focus:outline-none">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold text-lg">Quanto posso ganhar como afiliado?</h3>
+                <i id="icon-2" class="fas fa-plus text-ecoluz-orange text-xl transition-transform duration-300"></i>
+              </div>
+            </button>
+            <div id="faq-2" class="hidden px-8 pb-8">
+              <p class="text-gray-600">Seus ganhos dependem do seu empenho e da quantidade de vendas realizadas. Você recebe 6% de comissão sobre cada venda concluída. Por exemplo, em um sistema de R$ 30.000, sua comissão seria de R$ 1.800. Além disso, você pode ganhar 2% sobre as vendas dos afiliados que você indicar diretamente e 1% sobre as vendas dos afiliados indiretos.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl shadow-realistic hover-lift animate-slide-up" style="animation-delay:.3s;">
+            <button onclick="toggleFAQ(3)" class="w-full text-left p-8 focus:outline-none">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold text-lg">Preciso investir algum dinheiro para começar?</h3>
+                <i id="icon-3" class="fas fa-plus text-ecoluz-orange text-xl transition-transform duration-300"></i>
+              </div>
+            </button>
+            <div id="faq-3" class="hidden px-8 pb-8">
+              <p class="text-gray-600">Não é necessário nenhum investimento inicial. Você só precisa se cadastrar como afiliado, participar dos treinamentos gratuitos e começar a divulgar nossos produtos. Fornecemos todo o material de marketing necessário.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl shadow-realistic hover-lift animate-slide-up" style="animation-delay:.4s;">
+            <button onclick="toggleFAQ(4)" class="w-full text-left p-8 focus:outline-none">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold text-lg">Como são feitos os pagamentos das comissões?</h3>
+                <i id="icon-4" class="fas fa-plus text-ecoluz-orange text-xl transition-transform duration-300"></i>
+              </div>
+            </button>
+            <div id="faq-4" class="hidden px-8 pb-8">
+              <p class="text-gray-600">As comissões são pagas em até 10 dias úteis após a confirmação do pagamento pelo cliente e instalação do sistema. O pagamento é realizado via transferência bancária ou PIX para a conta informada no seu cadastro.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl shadow-realistic hover-lift animate-slide-up" style="animation-delay:.5s;">
+            <button onclick="toggleFAQ(5)" class="w-full text-left p-8 focus:outline-none">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold text-lg">Posso trabalhar como afiliado em qualquer região do Brasil?</h3>
+                <i id="icon-5" class="fas fa-plus text-ecoluz-orange text-xl transition-transform duration-300"></i>
+              </div>
+            </button>
+            <div id="faq-5" class="hidden px-8 pb-8">
+              <p class="text-gray-600">Sim, nosso programa de afiliados está disponível em todo o território nacional. Temos equipes de instalação em todas as regiões do Brasil, garantindo que seus clientes sejam atendidos independentemente da localização.</p>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl shadow-realistic hover-lift animate-slide-up" style="animation-delay:.6s;">
+            <button onclick="toggleFAQ(6)" class="w-full text-left p-8 focus:outline-none">
+              <div class="flex justify-between items-center">
+                <h3 class="font-semibold text-lg">Existe alguma meta mínima de vendas?</h3>
+                <i id="icon-6" class="fas fa-plus text-ecoluz-orange text-xl transition-transform duration-300"></i>
+              </div>
+            </button>
+            <div id="faq-6" class="hidden px-8 pb-8">
+              <p class="text-gray-600">Não exigimos metas mínimas de vendas. Você trabalha no seu próprio ritmo. No entanto, para receber comissões de afiliados indicados, é necessário ter pelo menos uma venda efetivada nos últimos 60 dias.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="grid md:grid-cols-2 gap-16 items-center max-w-6xl mx-auto">
+        <div class="animate-slide-right">
+          <h2 class="text-5xl font-bold mb-8 text-gray-800">Sobre a Ecoluz Engenharia</h2>
+          <p class="text-gray-600 mb-6 text-lg">A Ecoluz é uma integradora de Energia Solar com atendimento à nível nacional, conta com agentes de vendas espalhados por todo o território brasileiro.</p>
+          <p class="text-gray-600 mb-6 text-lg">A Ecoluz hoje conta com sua base operacional na cidade de Maringá no Estado do Paraná, Av. Brasil, 2316, zona 03.</p>
+          <p class="text-gray-600 mb-8 text-lg">A sede abriga de forma integrada os departamentos juridico, financeiro, projetos e estratégicos em uma estrutura moderna e voltada para a eficiência operacional.</p>
+          <div class="w-full flex justify-center">
+            <button onclick="openRegisterModal()" class="bg-gradient-to-r from-ecoluz-orange to-ecoluz-blue text-white px-10 py-4 rounded-full font-semibold hover:from-ecoluz-dark-orange hover:to-ecoluz-dark-blue transition-all duration-300 hover:scale-105 shadow-realistic text-lg">
+              Quero ser Afiliado
+            </button>
+          </div>
+        </div>
+        <div class="animate-slide-up flex justify-center">
+          <div class="relative">
+            <div class="animate-float">
+              <img src="https://ecoluzengenharia.com.br/wp-content/uploads/2025/05/cropped-3ecoluz-1.png" alt="Logo Ecoluz" class="w-72 h-72 object-contain rounded-3xl shadow-realistic hover:scale-105 transition-transform duration-500 bg-white p-6">
+            </div>
+            <div class="absolute inset-0 animate-pulse-slow">
+              <div class="w-full h-full rounded-3xl bg-gradient-to-r from-ecoluz-orange/20 to-ecoluz-blue/20"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contato" class="bg-gradient-to-r from-ecoluz-blue to-ecoluz-orange text-white py-16">
+    <div class="container mx-auto px-4">
+      <div class="grid md:grid-cols-4 gap-8 mb-12">
+        <div class="animate-slide-up">
+          <img src="https://ecoluzengenharia.com.br/wp-content/uploads/2025/05/hgjkml-1.png" alt="Ecoluz Engenharia" class="h-12 mb-6 brightness-0 invert">
+          <p class="text-white/80">Energia solar com alcance nacional. Soluções sustentáveis para um futuro melhor.</p>
+        </div>
+        <div class="animate-slide-up" style="animation-delay:.1s;">
+          <h4 class="font-bold mb-6 text-xl">Contato</h4>
+          <div class="space-y-3 text-white/80">
+            <p class="flex items-center"><i class="fas fa-map-marker-alt mr-3"></i>Av. Brasil, 2316 - Maringá/PR</p>
+            <p class="flex items-center"><i class="fas fa-phone mr-3"></i>(44) 99708-6444</p>
+            <p class="flex items-center"><i class="fas fa-envelope mr-3"></i>contato@ecoluzengenharia.com.br</p>
+          </div>
+        </div>
+        <div class="animate-slide-up" style="animation-delay:.2s;">
+          <h4 class="font-bold mb-6 text-xl">Links Rápidos</h4>
+          <div class="space-y-3">
+            <a href="#produtos" class="block text-white/80 hover:text-white transition-colors duration-300">Produtos</a>
+            <a href="#afiliados" class="block text-white/80 hover:text-white transition-colors duration-300">Afiliados</a>
+            <a href="#sobre" class="block text-white/80 hover:text-white transition-colors duration-300">Sobre</a>
+            <a href="#contato" class="block text-white/80 hover:text-white transition-colors duration-300">Contato</a>
+          </div>
+        </div>
+        <div class="animate-slide-up" style="animation-delay:.3s;">
+          <h4 class="font-bold mb-6 text-xl">Redes Sociais</h4>
+          <div class="flex space-x-4">
+            <a href="#" class="text-white/80 hover:text-white transition-all duration-300 hover:scale-110"><i class="fab fa-facebook-f text-2xl"></i></a>
+            <a href="#" class="text-white/80 hover:text-white transition-all duration-300 hover:scale-110"><i class="fab fa-instagram text-2xl"></i></a>
+            <a href="#" class="text-white/80 hover:text-white transition-all duration-300 hover:scale-110"><i class="fab fa-linkedin-in text-2xl"></i></a>
+            <a href="#" class="text-white/80 hover:text-white transition-all duration-300 hover:scale-110"><i class="fab fa-whatsapp text-2xl"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/20 pt-8 text-center text-white/80 animate-fade-in">
+        <p>&copy; 2024 Ecoluz Engenharia. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Login -->
+  <div id="loginModal" class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center backdrop-blur-sm">
+    <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 shadow-realistic animate-slide-up">
+      <div class="flex justify-between items-center mb-8">
+        <h3 id="modalTitle" class="text-3xl font-bold text-gray-800">Login</h3>
+        <button onclick="closeLoginModal()" class="text-gray-500 hover:text-gray-700 transition-colors duration-300">
+          <i class="fas fa-times text-2xl"></i>
+        </button>
+      </div>
+      <form id="loginForm">
+        <div class="mb-6">
+          <label class="block text-gray-700 text-sm font-bold mb-3">Email</label>
+          <input type="email" class="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:border-ecoluz-orange transition-colors duration-300" required>
+        </div>
+        <div class="mb-8">
+          <label class="block text-gray-700 text-sm font-bold mb-3">Senha</label>
+          <input type="password" class="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:border-ecoluz-orange transition-colors duration-300" required>
+        </div>
+        <button type="submit" id="loginButton" class="w-full bg-gradient-to-r from-ecoluz-orange to-ecoluz-blue text-white py-3 rounded-xl hover:from-ecoluz-dark-orange hover:to-ecoluz-dark-blue transition-all duration-300 hover:scale-105 shadow-lg font-semibold text-lg">
+          Entrar
+        </button>
+        <div class="text-center mt-6">
+          <a href="#" class="text-ecoluz-orange hover:underline">Esqueci minha senha</a>
+        </div>
+        <div class="text-center mt-4">
+          <span class="text-gray-600">Não tem conta? </span>
+          <a href="#" id="registerLink" onclick="closeLoginModal();openRegisterModal()" class="text-ecoluz-orange hover:underline font-semibold">Cadastre-se</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Cadastro Afiliado -->
+  <div id="registerModal" class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center backdrop-blur-sm">
+    <div class="bg-white rounded-3xl p-8 max-w-lg w-full mx-4 shadow-realistic animate-slide-up max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-8">
+        <h3 class="text-3xl font-bold text-gray-800">Cadastro de Afiliado</h3>
+        <button onclick="closeRegisterModal()" class="text-gray-500 hover:text-gray-700 transition-colors duration-300">
+          <i class="fas fa-times text-2xl"></i>
+        </button>
+      </div>
+      <form id="registerForm">
+        <div class="grid md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-gray-700 text-sm font-bold mb-3">Nome Completo</label>
+            <input type="text" id="nomeCompleto" class="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:border-ecoluz-orange transition-colors duration-300" required>
+          </div>
+          <div>
+            <label class="block text-gray-700 text-sm font-bold mb-3">CPF</label>
+            <input type="text" id="cpf" placeholder="000.000.000-00" class="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:border-ecoluz-orange transition-colors duration-300" required>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-gray-700 text-sm font-bold mb-3">Cidade</label>
+            <input type="text" id="cidade" class="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:border-ecoluz-orange transition-colors duration-300" required>
+          </div>
+          <div>
+            <label class="block text-gray-700 text-sm font-bold mb-3">Telefone</label>
+            <input type="tel" id="telefone" placeholder="(00) 00000-0000" class="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:border-ecoluz-orange transition-colors duration-300" required>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-gray-700 text-sm font-bold mb-3">Email</label>
+            <input type="email" id="emailAfiliado" class="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:border-ecoluz-orange transition-colors duration-300" required>
+          </div>
+          <div>
+            <label class="block text-gray-700 text-sm font-bold mb-3">ID de Indicação</label>
+            <input type="text" id="idIndicacao" placeholder="Opcional" class="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:border-ecoluz-orange transition-colors duration-300">
+          </div>
+        </div>
+        <div class="mb-6">
+          <label class="block text-gray-700 text-sm font-bold mb-3">Nome de Usuário</label>
+          <input type="text" id="nomeUsuario" class="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:border-ecoluz-orange transition-colors duration-300" required>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label class="block text-gray-700 text-sm font-bold mb-3">Senha</label>
+            <input type="password" id="senha" class="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:border-ecoluz-orange transition-colors duration-300" required>
+          </div>
+          <div>
+            <label class="block text-gray-700 text-sm font-bold mb-3">Confirmar Senha</label>
+            <input type="password" id="confirmarSenha" class="w-full px-4 py-3 border-2 rounded-xl focus:outline-none focus:border-ecoluz-orange transition-colors duration-300" required>
+          </div>
+        </div>
+        <div class="mb-8">
+          <div class="flex items-start">
+            <input type="checkbox" id="termos" class="mt-1 mr-3 w-5 h-5 text-ecoluz-orange border-2 border-gray-300 rounded focus:ring-ecoluz-orange focus:ring-2" required>
+            <label for="termos" class="text-sm text-gray-700">
+              Eu aceito os <a href="#" class="text-ecoluz-orange hover:underline font-semibold">Termos de Uso</a> e declaro que li e concordo com as condições do programa de afiliados da Ecoluz Engenharia.
+            </label>
+          </div>
+        </div>
+        <button type="submit" class="w-full bg-gradient-to-r from-ecoluz-orange to-ecoluz-blue text-white py-4 rounded-xl hover:from-ecoluz-dark-orange hover:to-ecoluz-dark-blue transition-all duration-300 hover:scale-105 shadow-lg font-semibold text-lg">Cadastre-se</button>
+        <div class="text-center mt-6">
+          <span class="text-gray-600">Já tem conta? </span>
+          <button type="button" onclick="closeRegisterModal(); openLoginModal('afiliado')" class="text-ecoluz-orange hover:underline font-semibold">Fazer Login</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Hero Background Carousel
+    const heroImages = [
+      'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1920&h=1080&fit=crop',
+      'https://images.unsplash.com/photo-1497440001374-f26997328c1b?w=1920&h=1080&fit=crop',
+      'https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1920&h=1080&fit=crop',
+      'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&h=1080&fit=crop'
+    ];
+    let currentHeroImage = 0;
+    const heroSection = document.getElementById('heroSection');
+    function changeHeroBackground() {
+      heroSection.style.backgroundImage = `url(${heroImages[currentHeroImage]})`;
+      currentHeroImage = (currentHeroImage + 1) % heroImages.length;
+    }
+    changeHeroBackground();
+    setInterval(changeHeroBackground, 5000);
+
+    // Login modal
+    function openLoginModal(type) {
+      const modal = document.getElementById('loginModal');
+      const title = document.getElementById('modalTitle');
+      const button = document.getElementById('loginButton');
+      if (type === 'afiliado') {
+        title.textContent = 'Login Afiliado';
+        button.textContent = 'Entrar como Afiliado';
+      } else {
+        title.textContent = 'Login Cliente';
+        button.textContent = 'Entrar como Cliente';
+      }
+      modal.classList.remove('hidden');
+    }
+    function closeLoginModal() { document.getElementById('loginModal').classList.add('hidden'); }
+
+    // Register modal
+    function openRegisterModal() { document.getElementById('registerModal').classList.remove('hidden'); }
+    function closeRegisterModal() { document.getElementById('registerModal').classList.add('hidden'); }
+
+    // Simple form behaviors
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Funcionalidade de login será implementada no sistema completo!');
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const senha = document.getElementById('senha').value;
+      const confirmar = document.getElementById('confirmarSenha').value;
+      const termos = document.getElementById('termos').checked;
+      if (senha !== confirmar) { alert('As senhas não coincidem!'); return; }
+      if (!termos) { alert('Você deve aceitar os termos de uso!'); return; }
+      alert('Cadastro realizado com sucesso! Em breve você receberá um email de confirmação.');
+      closeRegisterModal();
+    });
+
+    // Masks
+    document.getElementById('cpf').addEventListener('input', function(e){
+      let v = e.target.value.replace(/\D/g,'');
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+      e.target.value = v;
+    });
+    document.getElementById('telefone').addEventListener('input', function(e){
+      let v = e.target.value.replace(/\D/g,'');
+      v = v.replace(/(\d{2})(\d)/, '($1) $2');
+      v = v.replace(/(\d{5})(\d)/, '$1-$2');
+      e.target.value = v;
+    });
+
+    // Close modals on backdrop click
+    document.getElementById('loginModal').addEventListener('click', function(e){ if (e.target === this) closeLoginModal(); });
+    document.getElementById('registerModal').addEventListener('click', function(e){ if (e.target === this) closeRegisterModal(); });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const t = document.querySelector(this.getAttribute('href'));
+        if (t) t.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    // Reveal animations on scroll
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if (entry.isIntersecting){
+          entry.target.style.opacity='1';
+          entry.target.style.transform='translateY(0)';
+        }
+      });
+    }, {threshold:0.1, rootMargin:'0px 0px -50px 0px'});
+
+    document.querySelectorAll('.animate-slide-up, .animate-slide-right, .animate-fade-in').forEach(el=>{
+      el.style.opacity='0';
+      el.style.transform='translateY(30px)';
+      observer.observe(el);
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96fab2e3f614a484',t:'MTc1NTI4MTk1MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
